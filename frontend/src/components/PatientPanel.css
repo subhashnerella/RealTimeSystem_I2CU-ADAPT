@@ -1,0 +1,1090 @@
+.patient-panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.patient-panel {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+  z-index: 100000;
+  margin: auto;
+}
+
+.patient-panel-large {
+  max-width: 1000px;
+  max-height: 85vh;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.patient-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.panel-header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-header-icon {
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.patient-panel-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+}
+
+.panel-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 20px;
+}
+
+.panel-close-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.patient-panel-content {
+  padding: 0;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+}
+
+/* Two Column Layout */
+.patient-panel-two-column {
+  display: flex;
+  gap: 0;
+  height: 100%;
+}
+
+.patient-panel-content .form-group {
+  margin-bottom: 20px;
+}
+
+.patient-panel-content .form-group:last-child {
+  margin-bottom: 0;
+}
+
+.patient-panel-content label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.patient-panel-content label svg {
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.patient-panel-content label .required {
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.patient-panel-content input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--dark);
+  transition: all 0.2s ease;
+  background: white;
+  box-sizing: border-box;
+}
+
+.patient-panel-content input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.patient-panel-content input:disabled {
+  background: #f9fafb;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.patient-panel-content input::placeholder {
+  color: #9ca3af;
+}
+
+/* Material UI DateTimePicker Styling */
+.patient-panel-content .MuiTextField-root,
+.current-patient-section .MuiTextField-root,
+.history-edit-form .MuiTextField-root {
+  width: 100%;
+}
+
+.patient-panel-content .MuiInputBase-root,
+.current-patient-section .MuiInputBase-root,
+.history-edit-form .MuiInputBase-root {
+  padding: 0;
+}
+
+.patient-panel-content .MuiInputBase-input,
+.current-patient-section .MuiInputBase-input,
+.history-edit-form .MuiInputBase-input {
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.discharge-time-input .MuiTextField-root {
+  flex: 1;
+}
+
+.discharge-time-input .MuiInputBase-root {
+  padding: 0;
+}
+
+.discharge-time-input .MuiInputBase-input {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Ensure DateTimePicker popup appears above modal */
+.patient-panel-overlay .MuiPickersPopper-root,
+.patient-panel-overlay .MuiPopper-root {
+  z-index: 100001 !important;
+}
+
+.patient-panel-overlay .MuiPickersPopper-paper,
+.patient-panel-overlay .MuiPaper-root {
+  z-index: 100001 !important;
+}
+
+/* Patient History Sidebar (LEFT) */
+.patient-history-sidebar {
+  width: 350px;
+  min-width: 350px;
+  background: #f8fafc;
+  border-right: 2px solid #e5e7eb;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 16px;
+}
+
+.history-title svg {
+  color: var(--primary);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 8px;
+  flex: 1;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--gray-light);
+  border-radius: 3px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+  background: var(--gray);
+}
+
+.history-item {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+.history-item.editing {
+  background: var(--btn-amber-bg);
+  border-color: var(--btn-amber-border);
+}
+
+.history-item-header {
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-patient-id {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.history-actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.history-item:hover .history-actions {
+  opacity: 1;
+}
+
+.btn-history-edit,
+.btn-history-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.btn-history-edit {
+  background: var(--btn-blue-bg);
+  color: var(--btn-blue-text);
+  border: 1px solid var(--btn-blue-border);
+}
+
+.btn-history-edit:hover:not(:disabled) {
+  background: var(--btn-blue-hover);
+  color: var(--btn-blue-text);
+  border-color: var(--btn-blue-text);
+}
+
+.btn-history-delete {
+  background: var(--btn-red-bg);
+  color: var(--btn-red-text);
+  border: 1px solid var(--btn-red-border);
+}
+
+.btn-history-delete:hover:not(:disabled) {
+  background: var(--btn-red-hover);
+  color: var(--btn-red-text);
+  border-color: var(--btn-red-text);
+}
+
+.btn-history-edit:disabled,
+.btn-history-delete:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.history-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--dark);
+}
+
+.history-icon {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+/* History Edit Form */
+.history-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group-compact label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.form-group-compact label svg {
+  font-size: 14px;
+  color: #f59e0b;
+}
+
+.form-group-compact input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--dark);
+  transition: all 0.2s ease;
+  background: white;
+  box-sizing: border-box;
+}
+
+.form-group-compact input:focus {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.form-group-compact input:disabled {
+  background: #f9fafb;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.history-edit-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.btn-history-cancel,
+.btn-history-save {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-history-cancel {
+  background: var(--btn-neutral-bg);
+  color: var(--btn-neutral-text);
+  border: 1px solid var(--btn-neutral-border);
+}
+
+.btn-history-cancel:hover:not(:disabled) {
+  background: var(--btn-neutral-hover);
+  border-color: var(--btn-neutral-text);
+  color: var(--btn-neutral-text);
+}
+
+.btn-history-save {
+  background: var(--btn-green-bg);
+  color: var(--btn-green-text);
+  border: 1px solid var(--btn-green-border);
+}
+
+.btn-history-save:hover:not(:disabled) {
+  background: var(--btn-green-hover);
+  border-color: var(--btn-green-text);
+  color: var(--btn-green-text);
+}
+
+.btn-history-cancel:disabled,
+.btn-history-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Current Patient Section (RIGHT) */
+.current-patient-section {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Current Patient Title */
+.current-patient-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* No History Message */
+.no-history-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  flex: 1;
+  color: var(--gray);
+}
+
+.no-history-icon {
+  font-size: 48px;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+}
+
+.no-history-message p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gray);
+}
+
+/* Current Patient Display Panel */
+.current-patient-display {
+  background: var(--btn-blue-bg);
+  border: 1px solid var(--btn-blue-border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.patient-display-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.display-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0369a1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.display-icon {
+  font-size: 14px;
+  color: #0ea5e9;
+}
+
+.display-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark);
+  padding: 10px 14px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #bae6fd;
+}
+
+.no-patient-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.no-patient-icon {
+  font-size: 48px;
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+.no-patient-message p {
+  margin: 0;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.no-patient-message p:first-of-type {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.no-patient-hint {
+  font-size: 12px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Discharge Inline Edit */
+.discharge-edit-inline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+}
+
+.discharge-edit-inline .custom-datetime-picker {
+  flex: 1;
+}
+
+.discharge-time-input {
+  flex: 1;
+}
+
+.discharge-time-input .date-input {
+  border: 2px solid #0ea5e9;
+}
+
+.discharge-time-input .date-input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.discharge-time-input .time-button {
+  border: 2px solid #0ea5e9;
+  font-weight: 600;
+}
+
+.discharge-time-input .time-button:hover:not(:disabled) {
+  border-color: #0284c7;
+  background: #e0f2fe;
+}
+
+.discharge-inline-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-inline-cancel,
+.btn-inline-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 16px;
+}
+
+.btn-inline-cancel {
+  background: var(--btn-red-bg);
+  color: var(--btn-red-text);
+  border: 1px solid var(--btn-red-border);
+}
+
+.btn-inline-cancel:hover:not(:disabled) {
+  background: var(--btn-red-hover);
+  color: var(--btn-red-text);
+  border-color: var(--btn-red-text);
+}
+
+.btn-inline-save {
+  background: var(--btn-green-bg);
+  color: var(--btn-green-text);
+  border: 1px solid var(--btn-green-border);
+}
+
+.btn-inline-save:hover:not(:disabled) {
+  background: var(--btn-green-hover);
+  border-color: var(--btn-green-text);
+  color: var(--btn-green-text);
+}
+
+.btn-inline-cancel:disabled,
+.btn-inline-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Display Value with Action */
+.display-value-with-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.display-value-with-action .display-value {
+  flex: 1;
+}
+
+.btn-set-discharge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--btn-green-bg);
+  color: var(--btn-green-text);
+  border: 1px solid var(--btn-green-border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-set-discharge:hover:not(:disabled) {
+  background: var(--btn-green-hover);
+  border-color: var(--btn-green-text);
+  color: var(--btn-green-text);
+}
+
+.btn-set-discharge:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-set-discharge svg {
+  font-size: 14px;
+}
+
+/* Helper Text */
+.helper-text {
+  font-size: 12px;
+  color: var(--gray);
+  font-style: italic;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #fef3c7;
+  border-left: 3px solid #f59e0b;
+  border-radius: 4px;
+}
+
+.helper-text-inline {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  animation: slideDown 0.3s ease;
+}
+
+.helper-text-inline.info {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-left: 3px solid #0ea5e9;
+}
+
+/* Footer Layout */
+.patient-panel-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 2px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.btn-add-new {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--btn-green-border);
+  background: var(--btn-green-bg);
+  color: var(--btn-green-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-add-new:hover:not(:disabled) {
+  background: var(--btn-green-hover);
+  color: var(--btn-green-text);
+  border-color: var(--btn-green-text);
+}
+
+.btn-add-new:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.panel-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 16px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.panel-message.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.panel-message.success {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.btn-panel-cancel,
+.btn-panel-save {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-panel-cancel {
+  background: var(--btn-neutral-bg);
+  color: var(--btn-neutral-text);
+  border: 1px solid var(--btn-neutral-border);
+}
+
+.btn-panel-cancel:hover:not(:disabled) {
+  background: var(--btn-neutral-hover);
+  border-color: var(--btn-neutral-text);
+  color: var(--btn-neutral-text);
+}
+
+.btn-panel-save {
+  background: var(--btn-blue-bg);
+  color: var(--btn-blue-text);
+  border: 1px solid var(--btn-blue-border);
+}
+
+.btn-panel-save:hover:not(:disabled) {
+  background: var(--btn-blue-hover);
+  border-color: var(--btn-blue-text);
+  color: var(--btn-blue-text);
+}
+
+.btn-panel-save:disabled,
+.btn-panel-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .patient-panel-large {
+    max-width: 95%;
+  }
+
+  .patient-panel-two-column {
+    flex-direction: column;
+  }
+
+  .patient-history-sidebar {
+    width: 100%;
+    min-width: unset;
+    max-height: 300px;
+    border-right: none;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  .current-patient-section {
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .patient-panel {
+    width: 95%;
+    max-width: none;
+    border-radius: 12px;
+  }
+
+  .patient-panel-header {
+    padding: 16px 20px;
+  }
+
+  .panel-header-icon {
+    font-size: 20px;
+  }
+
+  .patient-panel-header h2 {
+    font-size: 18px;
+  }
+
+  .panel-close-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+
+  .patient-history-sidebar {
+    padding: 20px;
+    max-height: 250px;
+  }
+
+  .current-patient-section {
+    padding: 20px;
+  }
+
+  .patient-panel-content .form-group {
+    margin-bottom: 16px;
+  }
+
+  .patient-panel-content label {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .patient-panel-content label svg {
+    font-size: 14px;
+  }
+
+  .patient-panel-content input {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .history-list {
+    padding-right: 4px;
+  }
+
+  .current-patient-display {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .display-label {
+    font-size: 11px;
+  }
+
+  .display-value {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .no-patient-icon {
+    font-size: 40px;
+  }
+
+  .no-patient-message {
+    padding: 30px 16px;
+  }
+
+  .discharge-time-input {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .btn-inline-cancel,
+  .btn-inline-save {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .btn-set-discharge {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .patient-panel-footer {
+    padding: 12px 20px;
+    gap: 10px;
+  }
+
+  .btn-panel-cancel,
+  .btn-panel-save {
+    padding: 8px 16px;
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .patient-panel {
+    width: 100%;
+    height: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .patient-panel-header {
+    padding: 12px 16px;
+  }
+
+  .panel-header-icon {
+    font-size: 18px;
+  }
+
+  .patient-panel-header h2 {
+    font-size: 16px;
+  }
+
+  .patient-history-sidebar {
+    padding: 16px;
+    max-height: 200px;
+  }
+
+  .current-patient-section {
+    padding: 16px;
+  }
+
+  .current-patient-display {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .display-label {
+    font-size: 10px;
+  }
+
+  .display-value {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+
+  .no-patient-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  .no-patient-message {
+    padding: 24px 12px;
+  }
+
+  .no-patient-message p:first-of-type {
+    font-size: 14px;
+  }
+
+  .discharge-time-input {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .btn-inline-cancel,
+  .btn-inline-save {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .btn-set-discharge {
+    padding: 5px 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .btn-set-discharge svg {
+    font-size: 12px;
+  }
+
+  .patient-panel-footer {
+    padding: 12px 16px;
+  }
+
+  .btn-panel-cancel,
+  .btn-panel-save {
+    flex: 1;
+    justify-content: center;
+  }
+}

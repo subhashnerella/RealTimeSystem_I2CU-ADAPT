@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Local environment overrides (e.g. VITE_SKIP_AUTH for UI preview)
+*.local
+
+# Build outputs
+dist/
+build/
+
+# Electron
+out/
+*.exe
+*.dmg
+*.AppImage
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+

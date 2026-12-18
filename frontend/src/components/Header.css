@@ -1,0 +1,312 @@
+.header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.logo h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.status-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.api-status {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: var(--gray-lighter);
+  border-radius: 20px;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.device-statuses {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.device-status {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--gray-lighter);
+  border-radius: 20px;
+  font-size: 12px;
+  gap: 6px;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-indicator.status-connected {
+  background-color: var(--secondary);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+}
+
+.status-indicator.status-disconnected {
+  background-color: var(--gray);
+  box-shadow: 0 0 6px rgba(107, 114, 128, 0.3);
+}
+
+.status-indicator.status-checking {
+  background-color: var(--warning);
+  animation: pulse 1.5s infinite;
+}
+
+.status-text {
+  color: var(--dark);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+  box-shadow: none;
+}
+
+.user-icon {
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.header-nav {
+  display: flex;
+  gap: 10px;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .header {
+    padding: 10px 16px;
+  }
+
+  .header-left {
+    gap: 15px;
+  }
+
+  .logo-icon {
+    font-size: 22px;
+  }
+
+  .logo h1 {
+    font-size: 16px;
+  }
+
+  .status-group {
+    gap: 8px;
+  }
+
+  .api-status {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .device-statuses {
+    gap: 6px;
+  }
+
+  .device-status {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .user-info {
+    padding: 6px 12px;
+  }
+
+  .user-icon {
+    font-size: 16px;
+  }
+
+  .username {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-left {
+    gap: 12px;
+  }
+
+  .logo {
+    gap: 6px;
+  }
+
+  .logo-icon {
+    font-size: 18px;
+  }
+
+  .logo h1 {
+    font-size: 14px;
+  }
+
+  .status-group {
+    gap: 6px;
+  }
+
+  .api-status {
+    padding: 3px 8px;
+    font-size: 10px;
+    border-radius: 12px;
+  }
+
+  .device-statuses {
+    gap: 4px;
+  }
+
+  .device-status {
+    padding: 3px 6px;
+    font-size: 10px;
+    border-radius: 12px;
+  }
+
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+  }
+
+  .header-nav {
+    gap: 5px;
+  }
+
+  .user-info {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .user-icon {
+    font-size: 14px;
+  }
+
+  .username {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+
+  .header-left {
+    gap: 6px;
+    flex: 1;
+  }
+
+  .logo {
+    gap: 4px;
+  }
+
+  .logo-icon {
+    font-size: 14px;
+  }
+
+  .logo h1 {
+    font-size: 11px;
+  }
+
+  .status-group {
+    gap: 4px;
+  }
+
+  .api-status {
+    padding: 2px 6px;
+    font-size: 9px;
+  }
+
+  .device-statuses {
+    gap: 3px;
+  }
+
+  .device-status {
+    padding: 2px 5px;
+    font-size: 9px;
+  }
+
+  .status-text {
+    font-size: 9px;
+  }
+
+  .header-nav {
+    gap: 3px;
+  }
+
+  .user-info {
+    padding: 4px 8px;
+    gap: 4px;
+    border-width: 1px;
+  }
+
+  .user-icon {
+    font-size: 12px;
+  }
+
+  .username {
+    font-size: 9px;
+  }
+}

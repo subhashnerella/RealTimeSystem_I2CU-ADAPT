@@ -1,0 +1,79 @@
+{
+  "_help": {
+    "how_to_use": "Copy this file to settings.json in this folder. Replace CARTID everywhere with this cart's ID (for example CART5), then replace each remaining CHANGE_ME. Restart the service after any change: nssm restart CameraRecordingAPI",
+    "recording.base_recordings_dir": "Folder on this PC where recordings are saved",
+    "recording.shared_drive_folder": "This cart's folder under \\\\fileserver.example.org\\files\\dom\\share, for example 2021_1013 I2CU_CART5. It must already exist",
+    "storage.mode": "inference_only (default) deletes every recording on this PC, including ones made before the switch, once its inference is confirmed in MongoDB, and sends nothing to the shared drive (needs mongodb.enabled). local_transfer keeps recordings and copies them to the shared drive. Can also be changed on the UI's Settings page while nothing is recording",
+    "shared_drive": "Share account from IT, for example DOMAIN\\svc-account. Once it works, run 'python -m utils.shared_drive encrypt', put the output in password_encrypted, and set password to an empty string",
+    "gpg.password": "Passphrase that encrypts recordings, from the project lead. The same on every cart",
+    "amcrest": "The RGB camera's admin password, in both camera_password and camera_url",
+    "depth_camera.type": "femtomega or realsense",
+    "thunderboard.mac_address": "From the Thunderboard mobile app, format XX:XX:XX:XX:XX:XX",
+    "mongodb.connection_string": "From the project lead",
+    "mongodb.collections": "Leave as is. Every cart must write to the same collections, which differ from the defaults in config.py",
+    "ai_processing": "Same frame rates as the other carts. Can also be changed later on the UI's Settings page. realsense_fps is the depth camera (1 fps, issue #1); amcrest_fps is the RGB camera",
+    "rabbitmq.password": "This cart's RabbitMQ password, from the project lead",
+    "rabbitmq.tls": "Set enabled to true once the RabbitMQ server has TLS, and add \"port\": 5671 (its TLS port). ca_file is the server's CA certificate if it is not a public one",
+    "mongodb.patient_data_key": "Key that encrypts patient information uploaded to MongoDB, from the project lead. The same on every cart and on the monitoring dashboard. Made once with: python -m utils.patient_crypto generate-key"
+  },
+  "recording": {
+    "base_recordings_dir": "C:\\Users\\Public\\IhealApplications\\localRecordings\\CHANGE_ME",
+    "shared_drive_folder": "CHANGE_ME"
+  },
+  "storage": {
+    "mode": "inference_only"
+  },
+  "gpg": {
+    "password": "CHANGE_ME"
+  },
+  "amcrest": {
+    "camera_url": "rtsp://admin:CHANGE_ME@192.168.1.2:554/cam/realmonitor?channel=1&subtype=0",
+    "camera_password": "CHANGE_ME"
+  },
+  "shared_drive": {
+    "username": "CHANGE_ME",
+    "password": "CHANGE_ME",
+    "password_encrypted": ""
+  },
+  "depth_camera": {
+    "type": "femtomega"
+  },
+  "thunderboard": {
+    "mac_address": "CHANGE_ME"
+  },
+  "mongodb": {
+    "enabled": true,
+    "connection_string": "CHANGE_ME",
+    "icu_cart_id": "CARTID",
+    "patient_data_key": "CHANGE_ME",
+    "collections": {
+      "rgb_processed": "rgb_frames",
+      "depth_processed": "depth_frames",
+      "accelerometer": "accel_readings",
+      "environment": "env_readings",
+      "monitoring": "system_monitoring",
+      "users": "users"
+    }
+  },
+  "ai_processing": {
+    "default_fps": 1,
+    "recording_fps": 20,
+    "ai_processing_fps": 1,
+    "amcrest_fps": 20,
+    "realsense_fps": 1,
+    "include_mesh_landmarks": true
+  },
+  "rabbitmq": {
+    "username": "CARTID",
+    "password": "CHANGE_ME",
+    "queue_name": "CARTID_queue",
+    "preview_depth_queue_name": "CARTID_preview_depth_queue",
+    "preview_rgb_queue_name": "CARTID_preview_rgb_queue",
+    "callback_queue_name": "CARTID_callback_queue",
+    "tls": {
+      "enabled": false,
+      "ca_file": "",
+      "server_hostname": ""
+    }
+  }
+}
